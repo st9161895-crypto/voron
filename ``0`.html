@@ -1,0 +1,266 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валідація форми реєстрації</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Форма реєстрації</h2>
+
+    <form id="registrationForm">
+
+        <div class="form-group">
+            <label for="username">Ім'я користувача:</label>
+            <input type="text" id="username">
+            <span class="error" id="usernameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="text" id="email">
+            <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password">
+            <span class="error" id="passwordError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Підтвердження пароля:</label>
+            <input type="password" id="confirmPassword">
+            <span class="error" id="confirmPasswordError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Телефон:</label>
+            <input type="text" id="phone">
+            <span class="error" id="phoneError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="birthdate">Дата народження:</label>
+            <input type="date" id="birthdate">
+            <span class="error" id="birthdateError"></span>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" id="terms">
+                Я погоджуюсь з умовами
+            </label>
+            <span class="error" id="termsError"></span>
+        </div>
+
+        <button type="submit">Зареєструватися</button>
+
+    </form>
+
+    <div id="successMessage" class="success"></div>
+
+</div>
+
+<script>
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    document.querySelectorAll(".error").forEach(el => {
+        el.textContent = "";
+    });
+
+    document.getElementById("successMessage").textContent = "";
+
+    let isValid = true;
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const birthdate =
+        document.getElementById("birthdate").value;
+
+    const terms =
+        document.getElementById("terms").checked;
+
+    /* Перевірка імені */
+    if (username === "") {
+        document.getElementById("usernameError")
+        .textContent = "Введіть ім'я користувача.";
+        isValid = false;
+    }
+
+    /* Перевірка Email */
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError")
+        .textContent = "Некоректний email.";
+        isValid = false;
+    }
+
+    /* Перевірка пароля */
+    const passwordPattern =
+        /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+        document.getElementById("passwordError")
+        .textContent =
+        "Пароль має містити мінімум 8 символів, одну велику літеру та одну цифру.";
+        isValid = false;
+    }
+
+    /* Перевірка підтвердження пароля */
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError")
+        .textContent = "Паролі не співпадають.";
+        isValid = false;
+    }
+
+    /* Перевірка телефону */
+    const phonePattern =
+        /^\+?[0-9]{10,13}$/;
+
+    if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError")
+        .textContent =
+        "Некоректний номер телефону.";
+        isValid = false;
+    }
+
+    /* Перевірка віку */
+    if (birthdate === "") {
+
+        document.getElementById("birthdateError")
+        .textContent =
+        "Вкажіть дату народження.";
+
+        isValid = false;
+
+    } else {
+
+        const today = new Date();
+        const birth = new Date(birthdate);
+
+        let age =
+            today.getFullYear() -
+            birth.getFullYear();
+
+        const monthDiff =
+            today.getMonth() -
+            birth.getMonth();
+
+        if (
+            monthDiff < 0 ||
+            (monthDiff === 0 &&
+             today.getDate() < birth.getDate())
+        ) {
+            age--;
+        }
+
+        if (age < 18) {
+            document.getElementById("birthdateError")
+            .textContent =
+            "Реєстрація доступна лише особам від 18 років.";
+            isValid = false;
+        }
+    }
+
+    /* Перевірка згоди */
+    if (!terms) {
+        document.getElementById("termsError")
+        .textContent =
+        "Необхідно погодитися з умовами.";
+        isValid = false;
+    }
+
+    /* Успішна реєстрація */
+    if (isValid) {
+
+        document.getElementById("successMessage")
+        .textContent =
+        "Реєстрацію успішно завершено!";
+
+        document.getElementById("registrationForm")
+        .reset();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```

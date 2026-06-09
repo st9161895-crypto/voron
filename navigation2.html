@@ -1,0 +1,275 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberHub Navigation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* НАВІГАЦІЯ */
+
+.navbar{
+    background:#111827;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    position:relative;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#00e5ff;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    padding:10px;
+    transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#00e5ff;
+}
+
+/* ПІДМЕНЮ */
+
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:40px;
+    left:0;
+    background:#1e293b;
+    list-style:none;
+    min-width:180px;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+.dropdown-menu li a{
+    display:block;
+    padding:12px;
+}
+
+.dropdown:hover .dropdown-menu{
+    display:block;
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ПОШУК */
+
+.search-box input{
+    padding:8px;
+    border:none;
+    border-radius:5px;
+}
+
+/* БУРГЕР */
+
+.burger{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.burger span{
+    width:28px;
+    height:3px;
+    background:white;
+    margin:4px;
+    transition:.3s;
+}
+
+/* ПЛАНШЕТ */
+
+@media (max-width:992px){
+
+    .navbar{
+        flex-wrap:wrap;
+    }
+
+    .search-box{
+        margin-top:10px;
+    }
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+
+@media (max-width:768px){
+
+    .burger{
+        display:flex;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        background:#111827;
+        margin-top:15px;
+        animation:slideDown .4s ease;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .dropdown-menu{
+        position:static;
+        width:100%;
+    }
+
+    .search-box{
+        width:100%;
+        margin-top:15px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ДЕМО-КОНТЕНТ */
+
+.hero{
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero h1{
+    color:#00e5ff;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">⚡ CyberHub</div>
+
+    <button class="burger" aria-label="Відкрити меню">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#" class="active">Головна</a>
+        </li>
+
+        <li>
+            <a href="#">Новини</a>
+        </li>
+
+        <li class="dropdown">
+            <a href="#">Технології ▼</a>
+
+            <ul class="dropdown-menu">
+                <li><a href="#">ШІ</a></li>
+                <li><a href="#">Кібербезпека</a></li>
+                <li><a href="#">Веб-розробка</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#">Блог</a>
+        </li>
+
+        <li>
+            <a href="#">Контакти</a>
+        </li>
+
+    </ul>
+
+    <form class="search-box">
+        <input type="search"
+               placeholder="Пошук..."
+               aria-label="Поле пошуку">
+    </form>
+
+</nav>
+
+<main class="hero">
+
+    <h1>🚀 Ласкаво просимо до CyberHub</h1>
+
+    <p>
+        Демонстраційний сайт для лабораторної роботи.
+        Навігація автоматично адаптується під ПК,
+        планшети та мобільні пристрої.
+    </p>
+
+</main>
+
+<script>
+
+const burger = document.querySelector('.burger');
+const menu = document.querySelector('.nav-links');
+
+burger.addEventListener('click', () => {
+    menu.classList.toggle('active');
+});
+
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Моя перша веб-сторінка</title>
+</head>
+<body>
+
+    <h1>Ласкаво просимо на мою веб-сторінку</h1>
+
+    <p>Це перший параграф тексту. Тут можна розмістити коротку інформацію про себе або тему сторінки.</p>
+
+    <p>Це другий параграф тексту. HTML дозволяє створювати структуровані веб-документи.</p>
+
+    <p>Це третій параграф тексту. Веб-сторінки можуть містити текст, списки, посилання та зображення.</p>
+
+    <h2>Маркований список</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>SQL</li>
+    </ul>
+
+    <h2>Нумерований список</h2>
+    <ol>
+        <li>Створити HTML-файл</li>
+        <li>Написати код сторінки</li>
+        <li>Відкрити файл у браузері</li>
+    </ol>
+
+    <h2>Корисні посилання</h2>
+    <a href="https://www.google.com" target="_blank">Google</a><br>
+    <a href="https://www.wikipedia.org" target="_blank">Wikipedia</a><br>
+    <a href="https://www.youtube.com" target="_blank">YouTube</a>
+
+    <h2>Зображення</h2>
+    <img src="https://via.placeholder.com/300x200" alt="Приклад зображення">
+
+</body>
+</html>

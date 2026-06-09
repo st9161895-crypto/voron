@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Стилізація</title>
+
+    <!-- Внутрішній CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: darkgreen;
+            text-align: center;
+        }
+
+        .box {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid gray;
+            border-radius: 10px;
+        }
+    </style>
+
+    <!-- Зовнішній CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Вбудований CSS -->
+        <h1 style="color: blue; text-align: center;">
+            Заголовок з вбудованим стилем
+        </h1>
+
+        <h2>Заголовок другого рівня</h2>
+
+        <div class="box">
+            <p>
+                Це приклад параграфа тексту для демонстрації стилів CSS.
+            </p>
+
+            <p>
+                CSS дозволяє змінювати зовнішній вигляд веб-сторінок,
+                налаштовувати кольори, шрифти, відступи та інші параметри.
+            </p>
+        </div>
+
+        <h3>Маркований список</h3>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+        </ul>
+
+        <h3>Нумерований список</h3>
+        <ol>
+            <li>Створити HTML</li>
+            <li>Додати CSS</li>
+            <li>Перевірити результат</li>
+        </ol>
+
+        <h3>Посилання</h3>
+        <p>
+            <a href="https://www.google.com" target="_blank">
+                Відкрити Google
+            </a>
+        </p>
+
+        <h3>Зображення</h3>
+        <img src="https://via.placeholder.com/300x200"
+             alt="Приклад зображення">
+
+        <div class="info-block">
+            Це блоковий елемент (DIV) із зовнішнім стилем.
+        </div>
+
+    </div>
+
+</body>
+</html>

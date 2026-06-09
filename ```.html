@@ -1,0 +1,346 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Інтерактивні елементи</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    padding:20px;
+    min-height:200vh;
+    background:#f4f4f4;
+}
+
+/* Випадаюче меню */
+nav{
+    background:#333;
+    padding:15px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav li{
+    position:relative;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 15px;
+    display:block;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    background:white;
+    min-width:150px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a{
+    color:black;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* Модальне вікно */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.modal-content{
+    background:white;
+    width:50%;
+    margin:10% auto;
+    padding:20px;
+    border-radius:10px;
+    animation:showModal 0.4s;
+}
+
+@keyframes showModal{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.close{
+    float:right;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* Форма */
+.form-container{
+    background:white;
+    padding:20px;
+    margin-top:30px;
+    border-radius:10px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+}
+
+.success{
+    color:green;
+}
+
+/* Галерея */
+.gallery{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.gallery img{
+    width:200px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.preview{
+    margin-top:20px;
+    text-align:center;
+}
+
+.preview img{
+    width:400px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+/* Кнопка вгору */
+#topBtn{
+    display:none;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 18px;
+    border:none;
+    background:#333;
+    color:white;
+    border-radius:50%;
+}
+
+#topBtn:hover{
+    background:#555;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Меню -->
+<nav>
+<ul>
+<li><a href="#">Головна</a></li>
+
+<li class="dropdown">
+<a href="#">Послуги ▼</a>
+
+<div class="dropdown-content">
+<a href="#">Веб-дизайн</a>
+<a href="#">Розробка</a>
+<a href="#">SEO</a>
+</div>
+</li>
+
+<li><a href="#">Контакти</a></li>
+</ul>
+</nav>
+
+<!-- Модальне вікно -->
+<h2 style="margin-top:20px;">Модальне вікно</h2>
+
+<button id="openModal">Відкрити вікно</button>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close">&times;</span>
+
+<h2>Вітаємо!</h2>
+
+<p>Це приклад спливаючого модального вікна.</p>
+
+</div>
+</div>
+
+<!-- Форма -->
+<div class="form-container">
+
+<h2>Форма зворотного зв'язку</h2>
+
+<form id="contactForm">
+
+<input type="text" id="name" placeholder="Ваше ім'я">
+
+<input type="email" id="email" placeholder="Email">
+
+<textarea id="message" placeholder="Ваше повідомлення"></textarea>
+
+<button type="submit">Надіслати</button>
+
+</form>
+
+<p id="formMessage"></p>
+
+</div>
+
+<!-- Галерея -->
+<h2 style="margin-top:30px;">Галерея</h2>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/id/1015/300/200" alt="Фото 1">
+
+<img src="https://picsum.photos/id/1025/300/200" alt="Фото 2">
+
+<img src="https://picsum.photos/id/1035/300/200" alt="Фото 3">
+
+</div>
+
+<div class="preview">
+<img id="mainImage"
+src="https://picsum.photos/id/1015/300/200"
+alt="Велике фото">
+</div>
+
+<!-- Кнопка вгору -->
+<button id="topBtn">↑</button>
+
+<script>
+
+// Модальне вікно
+const modal = document.getElementById("modal");
+const openBtn = document.getElementById("openModal");
+const closeBtn = document.querySelector(".close");
+
+openBtn.onclick = () => {
+    modal.style.display = "block";
+};
+
+closeBtn.onclick = () => {
+    modal.style.display = "none";
+};
+
+window.onclick = (event) => {
+    if(event.target === modal){
+        modal.style.display = "none";
+    }
+};
+
+// Валідація форми
+document.getElementById("contactForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const result = document.getElementById("formMessage");
+
+    if(name === "" || email === "" || message === ""){
+        result.className = "error";
+        result.textContent =
+        "Будь ласка, заповніть усі поля.";
+        return;
+    }
+
+    result.className = "success";
+    result.textContent =
+    "Повідомлення успішно надіслано!";
+
+    this.reset();
+});
+
+// Галерея
+const images =
+document.querySelectorAll(".gallery img");
+
+const mainImage =
+document.getElementById("mainImage");
+
+images.forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        mainImage.src = img.src;
+
+    });
+
+});
+
+// Кнопка вгору
+const topBtn =
+document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 300){
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+
+});
+
+topBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+```
